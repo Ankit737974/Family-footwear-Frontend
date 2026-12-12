@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-:root {
+/* :root {
   --background: #ffffff;
   --foreground: #171717;
 }
@@ -23,4 +23,186 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+} */
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-cream: var(--cream);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --shadow-card:
+    0 1px 2px oklch(0.25 0.02 30 / 6%),
+    0 8px 24px -12px oklch(0.25 0.02 30 / 18%);
+
+  --shadow-lift:
+    0 18px 40px -18px oklch(0.35 0.12 20 / 35%);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  --background: #faf7f2;
+  --foreground: #1f2933;
+
+  --card: #ffffff;
+  --card-foreground: #1f2933;
+
+  --popover: #ffffff;
+  --popover-foreground: #1f2933;
+
+  --primary: #7f1728;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f5f1eb;
+  --secondary-foreground: #64101f;
+
+  --muted: #f5f1eb;
+  --muted-foreground: #6b7280;
+
+  --accent: #f59e0b;
+  --accent-foreground: #1f2933;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --success: #15803d;
+  --warning: #d97706;
+  --cream: #f5f1eb;
+
+  --border: #e5e7eb;
+  --input: #d9dce1;
+  --ring: #f59e0b;
+
+  --chart-1: #7f1728;
+  --chart-2: #f59e0b;
+  --chart-3: #15803d;
+  --chart-4: #d97706;
+  --chart-5: #2563eb;
+
+  --sidebar: #64101f;
+  --sidebar-foreground: #faf7f2;
+  --sidebar-primary: #f59e0b;
+  --sidebar-primary-foreground: #1f2933;
+  --sidebar-accent: #7f1728;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #8a2a3a;
+  --sidebar-ring: #f59e0b;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 16px;
+    }
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-size: 15px;
+  }
+
+  body {
+    font-family: inherit;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1280px;
+  padding-inline: 1rem;
+
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+
+  @media (min-width: 1280px) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility section-title {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: 1.75rem;
+  line-height: 1.15;
+
+  @media (min-width: 768px) {
+    font-size: 2.25rem;
+  }
 }
